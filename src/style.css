@@ -1,0 +1,85 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f4f2ec;
+  background: #111820;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #111820;
+  --paper: #f4f2ec;
+  --muted: #b9c0c2;
+  --accent: #c6a879;
+}
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { min-width: 320px; }
+.topbar {
+  position: absolute; z-index: 5; inset: 0 0 auto; height: 76px; padding: 0 4.2vw;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(17,24,32,.94); border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.brand { display: flex; align-items: center; gap: 13px; color: inherit; text-decoration: none; }
+.brand-mark {
+  width: 38px; height: 38px; border: 1px solid rgba(198,168,121,.75); color: var(--accent);
+  display: grid; place-items: center; font: 500 12px "DM Mono", monospace; letter-spacing: .06em;
+}
+.brand strong { display: block; font-size: 11px; letter-spacing: .19em; }
+.brand small { display: block; margin-top: 5px; color: #aab2b6; font: 9px "DM Mono", monospace; letter-spacing: .1em; }
+.topbar-meta, .micro-label, .eyebrow, .view-label, .controls-hint, .scale-note {
+  font-family: "DM Mono", monospace; letter-spacing: .12em;
+}
+.topbar-meta { color: #c4c9c8; font-size: 9px; }
+.status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 8px; background: #91a88d; }
+.viewer { position: absolute; inset: 76px 0 0; background: #cbd3d6; }
+#canvas-host { position: absolute; inset: 0; }
+#canvas-host canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.intro {
+  position: absolute; z-index: 2; left: 7.2vw; top: 11%; width: min(360px, 35vw);
+  color: var(--ink); pointer-events: none; text-shadow: 0 1px 16px rgba(255,255,255,.25);
+}
+.eyebrow { font-size: 9px; font-weight: 500; color: #53616a; margin: 0 0 20px; }
+h1 { margin: 0; font-size: clamp(40px, 5.3vw, 76px); line-height: .98; font-weight: 500; letter-spacing: -.065em; }
+h1 em { font-family: "Playfair Display", serif; font-weight: 500; letter-spacing: -.055em; }
+.intro-copy { max-width: 270px; margin: 22px 0 0; color: #43515a; font-size: 13px; line-height: 1.65; }
+.intro-rule { width: 42px; height: 1px; background: #7b817e; margin: 26px 0 15px; }
+.micro-label { color: #59666b; font-size: 8px; }
+.micro-label span { padding: 0 5px; color: #a18a67; }
+.view-label {
+  position: absolute; top: 27px; right: 4.2vw; color: #27343a; font-size: 9px;
+  display: flex; align-items: center; gap: 9px;
+}
+.view-cross { color: #9a7950; font-size: 16px; }
+.controls-hint { position: absolute; right: 4.2vw; bottom: 94px; color: #46545a; font-size: 8px; }
+.controls-hint span { padding: 0 7px; color: #a18a67; }
+.toolbar {
+  position: absolute; z-index: 3; bottom: 28px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; padding: 5px;
+  background: rgba(17,24,32,.94); border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 12px 36px rgba(16,25,30,.18);
+}
+.view-button, .reset-button {
+  border: 0; background: transparent; color: #bfc6c6; padding: 11px 15px;
+  font: 10px "DM Sans", sans-serif; cursor: pointer; transition: background .2s, color .2s;
+}
+.view-button:hover, .reset-button:hover { color: white; background: rgba(255,255,255,.08); }
+.view-button.active { background: #c6a879; color: #182027; }
+.reset-button { border-left: 1px solid rgba(255,255,255,.14); font-size: 18px; line-height: 12px; }
+.scale-note { position: absolute; left: 4.2vw; bottom: 42px; color: #53616a; font-size: 8px; }
+@media (max-width: 700px) {
+  .topbar { height: 64px; padding: 0 18px; }
+  .topbar-meta { display: none; }
+  .viewer { inset-top: 64px; top: 64px; }
+  .intro { top: 7%; left: 7%; width: 75%; }
+  h1 { font-size: clamp(42px, 13vw, 64px); }
+  .intro-copy { max-width: 230px; font-size: 12px; margin-top: 12px; }
+  .eyebrow { margin-bottom: 12px; }
+  .intro-rule, .micro-label { display: none; }
+  .view-label { top: auto; bottom: 100px; right: 18px; font-size: 8px; }
+  .controls-hint { display: none; }
+  .toolbar { bottom: 18px; width: calc(100% - 24px); justify-content: center; gap: 0; }
+  .view-button { flex: 1; padding: 12px 5px; font-size: 9px; }
+  .reset-button { padding: 10px 12px; }
+  .scale-note { display: none; }
+}
